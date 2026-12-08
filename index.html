@@ -1,0 +1,1567 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027年假攻略｜Material Design 3 年曆表</title>
+
+  <!-- Google Fonts: Roboto & Noto Sans TC for crisp Material Design 3 typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    /* ==========================================================================
+       Material Design 3 (Material You) Dynamic Color Tokens & Elevation System
+       ========================================================================== */
+    :root {
+      /* Light Theme Tokens */
+      --md-sys-color-background: #F7F9FC;
+      --md-sys-color-surface: #FFFFFF;
+      --md-sys-color-surface-container-lowest: #FFFFFF;
+      --md-sys-color-surface-container-low: #F1F4FA;
+      --md-sys-color-surface-container: #EBEEF6;
+      --md-sys-color-surface-container-high: #E4E8F2;
+      --md-sys-color-surface-container-highest: #DDE2EE;
+
+      --md-sys-color-primary: #355CA8;
+      --md-sys-color-on-primary: #FFFFFF;
+      --md-sys-color-primary-container: #D9E2FF;
+      --md-sys-color-on-primary-container: #001944;
+
+      --md-sys-color-secondary-container: #DCE2F9;
+      --md-sys-color-on-secondary-container: #151B2C;
+
+      --md-sys-color-on-surface: #181C22;
+      --md-sys-color-on-surface-variant: #44474F;
+      --md-sys-color-outline: #74777F;
+      --md-sys-color-outline-variant: #C4C6D0;
+
+      /* Calendar Semantic Tile Tokens (High-Contrast M3 Tonal Chips) */
+      --cal-holiday-bg: #D92D20;
+      --cal-holiday-fg: #FFFFFF;
+      --cal-holiday-ring: rgba(217, 45, 32, 0.28);
+
+      --cal-comp-bg: #E06D06;
+      --cal-comp-fg: #FFFFFF;
+      --cal-comp-ring: rgba(224, 109, 6, 0.28);
+
+      --cal-weekend-bg: #5B469B;
+      --cal-weekend-fg: #FFFFFF;
+      --cal-weekend-ring: rgba(91, 70, 155, 0.28);
+
+      --cal-leave-bg: #16803C;
+      --cal-leave-fg: #FFFFFF;
+      --cal-leave-ring: rgba(22, 128, 60, 0.28);
+
+      --cal-sunday-text: #D92D20;
+      --cal-solar-text: #355CA8;
+
+      /* M3 Elevation Shadows */
+      --md-sys-elevation-1: 0 1px 2px rgba(0, 0, 0, 0.06), 0 1px 3px 1px rgba(0, 0, 0, 0.04);
+      --md-sys-elevation-2: 0 2px 6px 2px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.08);
+      --md-sys-elevation-3: 0 4px 12px 3px rgba(0, 0, 0, 0.08), 0 1px 3px rgba(0, 0, 0, 0.10);
+
+      /* M3 Motion Easings */
+      --md-sys-motion-emphasized: cubic-bezier(0.2, 0.0, 0, 1.0);
+    }
+
+    [data-theme="dark"] {
+      /* Dark Theme Tokens */
+      --md-sys-color-background: #101318;
+      --md-sys-color-surface: #181C22;
+      --md-sys-color-surface-container-lowest: #0D1015;
+      --md-sys-color-surface-container-low: #1B1F26;
+      --md-sys-color-surface-container: #20252D;
+      --md-sys-color-surface-container-high: #282D37;
+      --md-sys-color-surface-container-highest: #323843;
+
+      --md-sys-color-primary: #AFC6FF;
+      --md-sys-color-on-primary: #002D6C;
+      --md-sys-color-primary-container: #1A438E;
+      --md-sys-color-on-primary-container: #D9E2FF;
+
+      --md-sys-color-secondary-container: #3B4764;
+      --md-sys-color-on-secondary-container: #DCE2F9;
+
+      --md-sys-color-on-surface: #E1E2E9;
+      --md-sys-color-on-surface-variant: #C4C6D0;
+      --md-sys-color-outline: #8E9099;
+      --md-sys-color-outline-variant: #44474F;
+
+      /* Dark Mode Semantic Tile Tokens */
+      --cal-holiday-bg: #E53935;
+      --cal-holiday-fg: #FFFFFF;
+      --cal-holiday-ring: rgba(229, 57, 53, 0.35);
+
+      --cal-comp-bg: #EF6C00;
+      --cal-comp-fg: #FFFFFF;
+      --cal-comp-ring: rgba(239, 108, 0, 0.35);
+
+      --cal-weekend-bg: #7357C6;
+      --cal-weekend-fg: #FFFFFF;
+      --cal-weekend-ring: rgba(115, 87, 198, 0.35);
+
+      --cal-leave-bg: #1E9448;
+      --cal-leave-fg: #FFFFFF;
+      --cal-leave-ring: rgba(30, 148, 72, 0.35);
+
+      --cal-sunday-text: #FF897D;
+      --cal-solar-text: #AFC6FF;
+
+      --md-sys-elevation-1: 0 1px 3px rgba(0, 0, 0, 0.35);
+      --md-sys-elevation-2: 0 3px 8px rgba(0, 0, 0, 0.45);
+      --md-sys-elevation-3: 0 6px 16px rgba(0, 0, 0, 0.55);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Roboto', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--md-sys-color-background);
+      color: var(--md-sys-color-on-surface);
+      font-variant-numeric: tabular-nums;
+      transition: background-color 0.25s var(--md-sys-motion-emphasized), color 0.25s var(--md-sys-motion-emphasized);
+    }
+
+    /* M3 Top App Bar */
+    .m3-top-bar {
+      background-color: var(--md-sys-color-surface);
+      border-bottom: 1px solid var(--md-sys-color-outline-variant);
+      box-shadow: var(--md-sys-elevation-1);
+    }
+
+    /* M3 Icon Button with State Layer */
+    .m3-icon-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 9999px;
+      color: var(--md-sys-color-on-surface-variant);
+      background-color: var(--md-sys-color-surface-container-low);
+      border: 1px solid var(--md-sys-color-outline-variant);
+      transition: all 0.2s var(--md-sys-motion-emphasized);
+      cursor: pointer;
+    }
+
+    .m3-icon-btn:hover {
+      background-color: var(--md-sys-color-primary-container);
+      color: var(--md-sys-color-on-primary-container);
+      border-color: var(--md-sys-color-primary);
+    }
+
+    .m3-icon-btn:active {
+      transform: scale(0.95);
+    }
+
+    /* M3 Filter & Strategy Chips */
+    .m3-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 9999px;
+      font-size: 12.5px;
+      font-weight: 500;
+      line-height: 1.2;
+      border: 1px solid var(--md-sys-color-outline-variant);
+      background-color: var(--md-sys-color-surface);
+      color: var(--md-sys-color-on-surface-variant);
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.2s var(--md-sys-motion-emphasized);
+      white-space: nowrap;
+    }
+
+    .m3-chip:hover {
+      background-color: var(--md-sys-color-surface-container);
+      border-color: var(--md-sys-color-outline);
+    }
+
+    .m3-chip.active {
+      background-color: var(--md-sys-color-secondary-container);
+      color: var(--md-sys-color-on-secondary-container);
+      border-color: var(--md-sys-color-primary);
+      font-weight: 600;
+      box-shadow: var(--md-sys-elevation-1);
+    }
+
+    /* M3 Month Card */
+    .m3-month-card {
+      background-color: var(--md-sys-color-surface);
+      border-radius: 20px;
+      border: 1px solid var(--md-sys-color-outline-variant);
+      box-shadow: var(--md-sys-elevation-1);
+      overflow: hidden;
+      transition: transform 0.22s var(--md-sys-motion-emphasized), box-shadow 0.22s var(--md-sys-motion-emphasized), border-color 0.22s ease;
+    }
+
+    .m3-month-card:hover {
+      box-shadow: var(--md-sys-elevation-2);
+      border-color: var(--md-sys-color-primary);
+    }
+
+    .m3-month-header {
+      background-color: var(--md-sys-color-primary-container);
+      color: var(--md-sys-color-on-primary-container);
+      padding: 8px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--md-sys-color-outline-variant);
+    }
+
+    /* Weekday Header Row */
+    .m3-weekday-row {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      background-color: var(--md-sys-color-surface-container-low);
+      border-bottom: 1px solid var(--md-sys-color-outline-variant);
+      padding: 5px 4px;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--md-sys-color-on-surface-variant);
+    }
+
+    .m3-weekday-row span:first-child {
+      color: var(--cal-sunday-text);
+      font-weight: 700;
+    }
+
+    /* 7-Column Calendar Grid (Always 6 rows = 42 slots for uniform height across the 3x4 annual layout) */
+    .m3-days-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      grid-template-rows: repeat(6, minmax(44px, 1fr));
+      gap: 3px;
+      padding: 6px;
+      background-color: var(--md-sys-color-surface);
+    }
+
+    /* Individual Day Tile */
+    .m3-day-cell {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border-radius: 10px;
+      padding: 3px 1px;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.16s var(--md-sys-motion-emphasized), box-shadow 0.16s ease, opacity 0.2s ease, background-color 0.16s ease;
+      border: 1px solid transparent;
+    }
+
+    .m3-day-cell.empty {
+      cursor: default;
+      pointer-events: none;
+    }
+
+    .m3-day-cell:not(.empty):hover {
+      transform: translateY(-1px) scale(1.04);
+      z-index: 10;
+    }
+
+    .m3-day-cell:not(.empty):active {
+      transform: scale(0.96);
+    }
+
+    /* Default Workday / Normal Weekend */
+    .m3-day-cell.type-normal {
+      background-color: transparent;
+      color: var(--md-sys-color-on-surface);
+    }
+
+    .m3-day-cell.type-normal:hover {
+      background-color: var(--md-sys-color-surface-container);
+      border-color: var(--md-sys-color-outline-variant);
+    }
+
+    .m3-day-cell.type-normal.is-sunday .day-num {
+      color: var(--cal-sunday-text);
+    }
+
+    .m3-day-cell.type-normal .day-sub {
+      color: var(--md-sys-color-on-surface-variant);
+    }
+
+    .m3-day-cell.type-normal.is-solar .day-sub {
+      color: var(--cal-solar-text);
+      font-weight: 600;
+    }
+
+    /* Semantic State 1: 公眾假期 (Red) */
+    .m3-day-cell.type-holiday {
+      background-color: var(--cal-holiday-bg);
+      color: var(--cal-holiday-fg);
+      box-shadow: 0 1px 2px rgba(217, 45, 32, 0.25);
+    }
+    .m3-day-cell.type-holiday:hover {
+      box-shadow: 0 0 0 3px var(--cal-holiday-ring);
+    }
+
+    /* Semantic State 2: 補假 (Orange) */
+    .m3-day-cell.type-comp {
+      background-color: var(--cal-comp-bg);
+      color: var(--cal-comp-fg);
+      box-shadow: 0 1px 2px rgba(224, 109, 6, 0.25);
+    }
+    .m3-day-cell.type-comp:hover {
+      box-shadow: 0 0 0 3px var(--cal-comp-ring);
+    }
+
+    /* Semantic State 3: 假期前後的星期六日 (Purple) */
+    .m3-day-cell.type-weekend {
+      background-color: var(--cal-weekend-bg);
+      color: var(--cal-weekend-fg);
+      box-shadow: 0 1px 2px rgba(91, 70, 155, 0.25);
+    }
+    .m3-day-cell.type-weekend:hover {
+      box-shadow: 0 0 0 3px var(--cal-weekend-ring);
+    }
+
+    /* Semantic State 4: 請假 (Green) */
+    .m3-day-cell.type-leave {
+      background-color: var(--cal-leave-bg);
+      color: var(--cal-leave-fg);
+      box-shadow: 0 1px 2px rgba(22, 128, 60, 0.25);
+    }
+    .m3-day-cell.type-leave:hover {
+      box-shadow: 0 0 0 3px var(--cal-leave-ring);
+    }
+
+    /* User Custom Leave indicator dot */
+    .m3-day-cell.custom-leave::after {
+      content: '';
+      position: absolute;
+      top: 3px;
+      right: 3px;
+      width: 5px;
+      height: 5px;
+      border-radius: 9999px;
+      background-color: #FEF08A;
+    }
+
+    /* Day Typography */
+    .day-num {
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+    }
+
+    .day-sub {
+      font-size: 10px;
+      font-weight: 500;
+      line-height: 1.15;
+      margin-top: 1px;
+      white-space: nowrap;
+      letter-spacing: -0.02em;
+    }
+
+    /* Spotlight / Filter Dimming & Highlight */
+    .m3-day-cell.dimmed {
+      opacity: 0.24;
+      transform: scale(0.96);
+    }
+
+    .m3-day-cell.spotlight {
+      outline: 2px solid var(--md-sys-color-primary);
+      outline-offset: 1px;
+      z-index: 5;
+      transform: scale(1.03);
+    }
+
+    /* Legend Sample Tile (Replicating reference image Legend Card) */
+    .legend-tile {
+      width: 44px;
+      height: 42px;
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #FFFFFF;
+      flex-shrink: 0;
+      box-shadow: var(--md-sys-elevation-1);
+    }
+
+    .legend-item-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 12px 6px 6px;
+      border-radius: 14px;
+      background-color: var(--md-sys-color-surface);
+      border: 1.5px solid var(--md-sys-color-outline-variant);
+      cursor: pointer;
+      transition: all 0.2s var(--md-sys-motion-emphasized);
+    }
+
+    .legend-item-btn:hover {
+      border-color: var(--md-sys-color-primary);
+      background-color: var(--md-sys-color-surface-container-low);
+      transform: translateY(-1px);
+    }
+
+    .legend-item-btn.active {
+      border-color: var(--md-sys-color-primary);
+      background-color: var(--md-sys-color-primary-container);
+      color: var(--md-sys-color-on-primary-container);
+      box-shadow: var(--md-sys-elevation-1);
+    }
+
+    /* M3 Floating Snackbar */
+    .m3-snackbar {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(120%);
+      background-color: #1F232B;
+      color: #F4F5F8;
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 500;
+      box-shadow: var(--md-sys-elevation-3);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      z-index: 60;
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.28s var(--md-sys-motion-emphasized), opacity 0.25s ease;
+      max-width: calc(100vw - 32px);
+    }
+
+    [data-theme="dark"] .m3-snackbar {
+      background-color: #E1E2E9;
+      color: #181C22;
+    }
+
+    .m3-snackbar.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* Custom Scrollbar for horizontal strategy chip bar */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Print Styling for Clean Single-Page Export */
+    @media print {
+      @page {
+        size: A4 landscape;
+        margin: 8mm;
+      }
+      body {
+        background: #FFFFFF !important;
+        color: #000000 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .m3-top-bar {
+        box-shadow: none !important;
+        border: none !important;
+        padding: 4px 0 8px 0 !important;
+      }
+      .m3-month-card {
+        box-shadow: none !important;
+        border-radius: 10px !important;
+        break-inside: avoid;
+      }
+      .m3-days-grid {
+        grid-template-rows: repeat(6, minmax(26px, 1fr)) !important;
+        padding: 3px !important;
+        gap: 2px !important;
+      }
+      .day-num {
+        font-size: 10px !important;
+      }
+      .day-sub {
+        font-size: 8px !important;
+      }
+      #calendarGrid {
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        gap: 8px !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- ========================================================================
+       Material Design 3 Top App Bar
+       ======================================================================== -->
+  <header class="m3-top-bar sticky top-0 z-40">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand / Title Group -->
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-2xl flex items-center justify-center shrink-0"
+             style="background-color: var(--md-sys-color-primary); color: var(--md-sys-color-on-primary);">
+          <!-- Calendar Material Icon -->
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <rect x="3" y="4" width="18" height="18" rx="4" />
+            <path d="M16 2v4M8 2v4M3 10h18" stroke-linecap="round" />
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <h1 class="text-xl sm:text-2xl font-bold tracking-tight" style="color: var(--md-sys-color-on-surface);">
+              2027年澳門公眾假期
+            </h1>
+            <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full"
+                  style="background-color: var(--md-sys-color-primary-container); color: var(--md-sys-color-on-primary-container);">
+              Material Design 3
+            </span>
+          </div>
+          <p class="text-xs mt-0.5" style="color: var(--md-sys-color-on-surface-variant);">
+            澳門特別行政區公眾假期・補假・連假年曆表
+          </p>
+        </div>
+      </div>
+
+      <!-- Right Action Controls & Live Counters -->
+      <div class="flex items-center gap-2 sm:gap-2.5 flex-wrap">
+        <!-- Live Summary Pill -->
+        <div class="hidden md:flex items-center gap-3 px-3.5 py-1.5 rounded-full text-xs font-medium border"
+             style="background-color: var(--md-sys-color-surface-container-low); border-color: var(--md-sys-color-outline-variant);">
+          <span class="flex items-center gap-1.5">
+            <span class="w-2.5 h-2.5 rounded-full" style="background-color: var(--cal-holiday-bg);"></span>
+            公眾假期 <strong id="statHoliday">20</strong> 日
+          </span>
+          <span class="opacity-30">|</span>
+          <span class="flex items-center gap-1.5">
+            <span class="w-2.5 h-2.5 rounded-full" style="background-color: var(--cal-comp-bg);"></span>
+            補假 <strong id="statComp">6</strong> 日
+          </span>
+          <span class="opacity-30">|</span>
+          <span class="flex items-center gap-1.5">
+            <span class="w-2.5 h-2.5 rounded-full" style="background-color: var(--cal-leave-bg);"></span>
+            請假 <strong id="statLeave">14</strong> 日
+          </span>
+        </div>
+
+        <!-- Reset Leave Button -->
+        <button id="btnReset" type="button" class="m3-icon-btn no-print px-3 py-2 text-xs font-medium gap-1.5" title="恢復預設請假攻略">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </svg>
+          <span class="hidden sm:inline">恢復預設</span>
+        </button>
+
+        <!-- Print Single-Page Button -->
+        <button id="btnPrint" type="button" class="m3-icon-btn no-print px-3 py-2 text-xs font-medium gap-1.5" title="列印或儲存為單頁 PDF">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+          </svg>
+          <span class="hidden sm:inline">列印年曆</span>
+        </button>
+
+        <!-- Light / Dark Theme Toggle -->
+        <button id="btnTheme" type="button" class="m3-icon-btn no-print w-9 h-9" aria-label="切換深淺色主題" title="切換深淺色主題">
+          <svg id="iconMoon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+          <svg id="iconSun" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- ======================================================================
+         Material Design 3 Strategy Filter Chips Strip
+         ====================================================================== -->
+    <div class="no-print border-t" style="background-color: var(--md-sys-color-surface-container-low); border-color: var(--md-sys-color-outline-variant);">
+      <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-2 flex items-center gap-2 overflow-x-auto no-scrollbar">
+        <span class="text-xs font-semibold shrink-0 flex items-center gap-1" style="color: var(--md-sys-color-primary);">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+          </svg>
+          連假攻略聚焦：
+        </span>
+        <div id="strategyChipsContainer" class="flex items-center gap-1.5"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Active Strategy Detail Banner (Shown when a combo chip is clicked) -->
+  <div id="strategyBanner" class="hidden no-print max-w-[1440px] w-full mx-auto px-4 sm:px-6 pt-3">
+    <div class="rounded-2xl px-4 py-2.5 flex items-center justify-between gap-3 border"
+         style="background-color: var(--md-sys-color-primary-container); color: var(--md-sys-color-on-primary-container); border-color: var(--md-sys-color-primary);">
+      <div class="flex items-center gap-2.5 text-xs sm:text-sm font-medium">
+        <span class="px-2 py-0.5 rounded-full text-xs font-bold"
+              style="background-color: var(--md-sys-color-primary); color: var(--md-sys-color-on-primary);" id="bannerBadge">
+          攻略亮點
+        </span>
+        <span id="bannerText"></span>
+      </div>
+      <button id="btnClearStrategy" type="button" class="text-xs font-semibold underline shrink-0 cursor-pointer">
+        顯示全年
+      </button>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       Main 12-Month Annual Grid (3 Columns × 4 Rows on Desktop)
+       ======================================================================== -->
+  <main class="flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 py-4 sm:py-5">
+    <div id="calendarGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+      <!-- 12 Month Cards dynamically rendered here -->
+    </div>
+
+    <!-- ======================================================================
+         Bottom Legend Section (圖示：) matching reference layout in M3 Style
+         ====================================================================== -->
+    <section aria-label="圖示說明" class="mt-5 sm:mt-6">
+      <div class="rounded-[20px] p-3.5 sm:p-4 border flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4"
+           style="background-color: var(--md-sys-color-surface-container-low); border-color: var(--md-sys-color-outline-variant); box-shadow: var(--md-sys-elevation-1);">
+
+        <div class="flex flex-wrap items-center gap-3 sm:gap-4">
+          <span class="text-base sm:text-lg font-bold tracking-wide px-1" style="color: var(--md-sys-color-on-surface);">
+            圖示：
+          </span>
+
+          <!-- Legend 1: 公眾假期 -->
+          <button type="button" class="legend-item-btn" data-filter-type="holiday" title="點擊篩選所有公眾假期">
+            <div class="legend-tile" style="background-color: var(--cal-holiday-bg);">
+              <span class="day-num">1</span>
+              <span class="day-sub">元旦</span>
+            </div>
+            <span class="text-sm font-semibold">公眾假期</span>
+          </button>
+
+          <!-- Legend 2: 補假 -->
+          <button type="button" class="legend-item-btn" data-filter-type="comp" title="點擊篩選所有補假">
+            <div class="legend-tile" style="background-color: var(--cal-comp-bg);">
+              <span class="day-num">9</span>
+              <span class="day-sub">初四</span>
+            </div>
+            <span class="text-sm font-semibold">補假</span>
+          </button>
+
+          <!-- Legend 3: 假期前後的星期六日 -->
+          <button type="button" class="legend-item-btn" data-filter-type="weekend" title="點擊篩選假期前後的週末">
+            <div class="legend-tile" style="background-color: var(--cal-weekend-bg);">
+              <span class="day-num">2</span>
+              <span class="day-sub">廿五</span>
+            </div>
+            <span class="text-sm font-semibold">假期前後的星期六日</span>
+          </button>
+
+          <!-- Legend 4: 請假 -->
+          <button type="button" class="legend-item-btn" data-filter-type="leave" title="點擊篩選所有請假建議日">
+            <div class="legend-tile" style="background-color: var(--cal-leave-bg);">
+              <span class="day-num">11</span>
+              <span class="day-sub">初六</span>
+            </div>
+            <span class="text-sm font-semibold">請假</span>
+          </button>
+        </div>
+
+        <!-- Interactive Instruction / Mobile Stats -->
+        <div class="no-print text-xs flex flex-col sm:flex-row lg:flex-col items-start sm:items-center lg:items-end gap-1"
+             style="color: var(--md-sys-color-on-surface-variant);">
+          <span class="font-medium">💡 互動提示：點擊圖示可篩選該類別；點擊任意工作日可自訂「請假」</span>
+          <span>目前規劃請假：<strong id="footerLeaveCount" style="color: var(--cal-leave-bg);">14</strong> 天</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Material Design 3 Snackbar Toast -->
+  <div id="m3Snackbar" class="m3-snackbar no-print" role="status" aria-live="polite">
+    <span id="snackbarMsg">已更新請假日期</span>
+  </div>
+
+  <!-- ========================================================================
+       Application Data & Interactive Logic
+       ======================================================================== -->
+  <script>
+    /**
+     * Complete 2027 Macau Public Holiday, Lunar Date, Solar Term & Leave Strategy Dataset
+     * Verified cell-by-cell against the official 2027 Macau Public Holiday & Leave Chart.
+     *
+     * Color types:
+     *  - 'holiday' : 公眾假期 (Red)
+     *  - 'comp'    : 補假 (Orange)
+     *  - 'weekend' : 假期前後的星期六日 (Purple)
+     *  - 'leave'   : 請假 (Green)
+     *  - 'normal'  : 一般工作日 / 週末
+     */
+    const MONTHS_DATA_2027 = [
+      {
+        month: 1,
+        label: '1月',
+        days: [
+          { d: 1, sub: '元旦', type: 'holiday', note: '元旦（法定公眾假期）' },
+          { d: 2, sub: '廿五', type: 'weekend', note: '元旦連假週末' },
+          { d: 3, sub: '廿六', type: 'weekend', note: '元旦連假週末' },
+          { d: 4, sub: '廿七', type: 'normal' },
+          { d: 5, sub: '小寒', type: 'normal', solar: true },
+          { d: 6, sub: '廿九', type: 'normal' },
+          { d: 7, sub: '三十', type: 'normal' },
+          { d: 8, sub: '臘月', type: 'normal', solar: true },
+          { d: 9, sub: '初二', type: 'normal' },
+          { d: 10, sub: '初三', type: 'normal' },
+          { d: 11, sub: '初四', type: 'normal' },
+          { d: 12, sub: '初五', type: 'normal' },
+          { d: 13, sub: '初六', type: 'normal' },
+          { d: 14, sub: '初七', type: 'normal' },
+          { d: 15, sub: '臘八節', type: 'normal', solar: true },
+          { d: 16, sub: '初九', type: 'normal' },
+          { d: 17, sub: '初十', type: 'normal' },
+          { d: 18, sub: '十一', type: 'normal' },
+          { d: 19, sub: '十二', type: 'normal' },
+          { d: 20, sub: '大寒', type: 'normal', solar: true },
+          { d: 21, sub: '十四', type: 'normal' },
+          { d: 22, sub: '十五', type: 'normal' },
+          { d: 23, sub: '十六', type: 'normal' },
+          { d: 24, sub: '十七', type: 'normal' },
+          { d: 25, sub: '十八', type: 'normal' },
+          { d: 26, sub: '十九', type: 'normal' },
+          { d: 27, sub: '二十', type: 'normal' },
+          { d: 28, sub: '廿一', type: 'normal' },
+          { d: 29, sub: '廿二', type: 'normal' },
+          { d: 30, sub: '廿三', type: 'normal' },
+          { d: 31, sub: '廿四', type: 'normal' }
+        ]
+      },
+      {
+        month: 2,
+        label: '2月',
+        days: [
+          { d: 1, sub: '廿五', type: 'normal' },
+          { d: 2, sub: '廿六', type: 'normal' },
+          { d: 3, sub: '廿七', type: 'normal' },
+          { d: 4, sub: '立春', type: 'normal', solar: true },
+          { d: 5, sub: '除夕', type: 'normal', solar: true, note: '農曆除夕（下午豁免上班視乎政府批示）' },
+          { d: 6, sub: '春節', type: 'holiday', note: '農曆正月初一（法定公眾假期）' },
+          { d: 7, sub: '初二', type: 'holiday', note: '農曆正月初二（法定公眾假期）' },
+          { d: 8, sub: '初三', type: 'holiday', note: '農曆正月初三（法定公眾假期）' },
+          { d: 9, sub: '初四', type: 'comp', note: '春節補假（因正月初一適逢週六）' },
+          { d: 10, sub: '初五', type: 'comp', note: '初二補假（因正月初二適逢週日）' },
+          { d: 11, sub: '初六', type: 'leave', note: '建議請假日（串連春節9天長假）' },
+          { d: 12, sub: '初七', type: 'leave', note: '建議請假日（串連春節9天長假）' },
+          { d: 13, sub: '初八', type: 'weekend', note: '春節連假週末' },
+          { d: 14, sub: '情人節', type: 'weekend', note: '春節連假週末・情人節' },
+          { d: 15, sub: '初十', type: 'normal' },
+          { d: 16, sub: '十一', type: 'normal' },
+          { d: 17, sub: '十二', type: 'normal' },
+          { d: 18, sub: '十三', type: 'normal' },
+          { d: 19, sub: '雨水', type: 'normal', solar: true },
+          { d: 20, sub: '元宵節', type: 'normal', solar: true },
+          { d: 21, sub: '十六', type: 'normal' },
+          { d: 22, sub: '十七', type: 'normal' },
+          { d: 23, sub: '十八', type: 'normal' },
+          { d: 24, sub: '十九', type: 'normal' },
+          { d: 25, sub: '二十', type: 'normal' },
+          { d: 26, sub: '廿一', type: 'normal' },
+          { d: 27, sub: '廿二', type: 'normal' },
+          { d: 28, sub: '廿三', type: 'normal' }
+        ]
+      },
+      {
+        month: 3,
+        label: '3月',
+        days: [
+          { d: 1, sub: '廿四', type: 'normal' },
+          { d: 2, sub: '廿五', type: 'normal' },
+          { d: 3, sub: '廿六', type: 'normal' },
+          { d: 4, sub: '廿七', type: 'normal' },
+          { d: 5, sub: '廿八', type: 'normal' },
+          { d: 6, sub: '驚蟄', type: 'normal', solar: true },
+          { d: 7, sub: '三十', type: 'normal' },
+          { d: 8, sub: '婦女節', type: 'normal', solar: true },
+          { d: 9, sub: '初二', type: 'normal' },
+          { d: 10, sub: '初三', type: 'normal' },
+          { d: 11, sub: '初四', type: 'normal' },
+          { d: 12, sub: '初五', type: 'normal' },
+          { d: 13, sub: '初六', type: 'normal' },
+          { d: 14, sub: '初七', type: 'normal' },
+          { d: 15, sub: '初八', type: 'normal' },
+          { d: 16, sub: '初九', type: 'normal' },
+          { d: 17, sub: '初十', type: 'normal' },
+          { d: 18, sub: '十一', type: 'normal' },
+          { d: 19, sub: '十二', type: 'normal' },
+          { d: 20, sub: '十三', type: 'normal' },
+          { d: 21, sub: '春分', type: 'normal', solar: true },
+          { d: 22, sub: '十五', type: 'normal' },
+          { d: 23, sub: '十六', type: 'normal' },
+          { d: 24, sub: '十七', type: 'normal' },
+          { d: 25, sub: '十八', type: 'normal' },
+          { d: 26, sub: '受難日', type: 'holiday', note: '耶穌受難日（法定公眾假期）' },
+          { d: 27, sub: '復活前日', type: 'holiday', note: '復活節前日（法定公眾假期）' },
+          { d: 28, sub: '復活節', type: 'weekend', note: '復活節星期日' },
+          { d: 29, sub: '廿二', type: 'comp', note: '復活節前日補假（因3/27適逢週六）' },
+          { d: 30, sub: '廿三', type: 'leave', note: '建議請假日（串連復活節＋清明節11天超長假）' },
+          { d: 31, sub: '廿四', type: 'leave', note: '建議請假日（串連復活節＋清明節11天超長假）' }
+        ]
+      },
+      {
+        month: 4,
+        label: '4月',
+        days: [
+          { d: 1, sub: '愚人', type: 'leave', note: '建議請假日（串連復活節＋清明節11天超長假）' },
+          { d: 2, sub: '廿六', type: 'leave', note: '建議請假日（串連復活節＋清明節11天超長假）' },
+          { d: 3, sub: '廿七', type: 'weekend', note: '清明連假週末' },
+          { d: 4, sub: '寒食節', type: 'weekend', note: '清明連假週末・寒食節' },
+          { d: 5, sub: '清明節', type: 'holiday', note: '清明節（法定公眾假期）' },
+          { d: 6, sub: '三十', type: 'normal' },
+          { d: 7, sub: '三月', type: 'normal', solar: true },
+          { d: 8, sub: '初二', type: 'normal' },
+          { d: 9, sub: '初三', type: 'normal' },
+          { d: 10, sub: '初四', type: 'normal' },
+          { d: 11, sub: '初五', type: 'normal' },
+          { d: 12, sub: '初六', type: 'normal' },
+          { d: 13, sub: '初七', type: 'normal' },
+          { d: 14, sub: '初八', type: 'normal' },
+          { d: 15, sub: '初九', type: 'normal' },
+          { d: 16, sub: '初十', type: 'normal' },
+          { d: 17, sub: '十一', type: 'normal' },
+          { d: 18, sub: '十二', type: 'normal' },
+          { d: 19, sub: '十三', type: 'normal' },
+          { d: 20, sub: '穀雨', type: 'normal', solar: true },
+          { d: 21, sub: '十五', type: 'normal' },
+          { d: 22, sub: '十六', type: 'normal' },
+          { d: 23, sub: '十七', type: 'normal' },
+          { d: 24, sub: '十八', type: 'normal' },
+          { d: 25, sub: '十九', type: 'normal' },
+          { d: 26, sub: '二十', type: 'normal' },
+          { d: 27, sub: '廿一', type: 'normal' },
+          { d: 28, sub: '廿二', type: 'normal' },
+          { d: 29, sub: '廿三', type: 'normal' },
+          { d: 30, sub: '廿四', type: 'normal' }
+        ]
+      },
+      {
+        month: 5,
+        label: '5月',
+        days: [
+          { d: 1, sub: '勞動節', type: 'holiday', note: '勞動節（法定公眾假期）' },
+          { d: 2, sub: '廿六', type: 'weekend', note: '勞動節連假週末' },
+          { d: 3, sub: '廿七', type: 'comp', note: '勞動節補假（因5/1適逢週六）' },
+          { d: 4, sub: '青年節', type: 'normal', solar: true },
+          { d: 5, sub: '廿九', type: 'normal' },
+          { d: 6, sub: '立夏', type: 'normal', solar: true },
+          { d: 7, sub: '初二', type: 'normal' },
+          { d: 8, sub: '初三', type: 'normal' },
+          { d: 9, sub: '母親節', type: 'normal', solar: true },
+          { d: 10, sub: '初五', type: 'normal' },
+          { d: 11, sub: '初六', type: 'normal' },
+          { d: 12, sub: '初七', type: 'normal' },
+          { d: 13, sub: '佛誕節', type: 'holiday', note: '佛誕節（法定公眾假期）' },
+          { d: 14, sub: '初九', type: 'leave', note: '建議請假日（請1放4連休）' },
+          { d: 15, sub: '初十', type: 'weekend', note: '佛誕連假週末' },
+          { d: 16, sub: '十一', type: 'weekend', note: '佛誕連假週末' },
+          { d: 17, sub: '十二', type: 'normal' },
+          { d: 18, sub: '十三', type: 'normal' },
+          { d: 19, sub: '十四', type: 'normal' },
+          { d: 20, sub: '十五', type: 'normal' },
+          { d: 21, sub: '小滿', type: 'normal', solar: true },
+          { d: 22, sub: '十七', type: 'normal' },
+          { d: 23, sub: '十八', type: 'normal' },
+          { d: 24, sub: '十九', type: 'normal' },
+          { d: 25, sub: '二十', type: 'normal' },
+          { d: 26, sub: '廿一', type: 'normal' },
+          { d: 27, sub: '廿二', type: 'normal' },
+          { d: 28, sub: '廿三', type: 'normal' },
+          { d: 29, sub: '廿四', type: 'normal' },
+          { d: 30, sub: '廿五', type: 'normal' },
+          { d: 31, sub: '廿六', type: 'normal' }
+        ]
+      },
+      {
+        month: 6,
+        label: '6月',
+        days: [
+          { d: 1, sub: '兒童節', type: 'normal', solar: true },
+          { d: 2, sub: '廿八', type: 'normal' },
+          { d: 3, sub: '廿九', type: 'normal' },
+          { d: 4, sub: '三十', type: 'normal' },
+          { d: 5, sub: '五月', type: 'normal', solar: true },
+          { d: 6, sub: '芒種', type: 'normal', solar: true },
+          { d: 7, sub: '初三', type: 'normal' },
+          { d: 8, sub: '初四', type: 'normal' },
+          { d: 9, sub: '端午節', type: 'holiday', note: '端午節（法定公眾假期）' },
+          { d: 10, sub: '初六', type: 'normal' },
+          { d: 11, sub: '初七', type: 'normal' },
+          { d: 12, sub: '初八', type: 'normal' },
+          { d: 13, sub: '初九', type: 'normal' },
+          { d: 14, sub: '初十', type: 'normal' },
+          { d: 15, sub: '十一', type: 'normal' },
+          { d: 16, sub: '十二', type: 'normal' },
+          { d: 17, sub: '十三', type: 'normal' },
+          { d: 18, sub: '十四', type: 'normal' },
+          { d: 19, sub: '十五', type: 'normal' },
+          { d: 20, sub: '父親節', type: 'normal', solar: true },
+          { d: 21, sub: '夏至', type: 'normal', solar: true },
+          { d: 22, sub: '十八', type: 'normal' },
+          { d: 23, sub: '十九', type: 'normal' },
+          { d: 24, sub: '二十', type: 'normal' },
+          { d: 25, sub: '廿一', type: 'normal' },
+          { d: 26, sub: '廿二', type: 'normal' },
+          { d: 27, sub: '廿三', type: 'normal' },
+          { d: 28, sub: '廿四', type: 'normal' },
+          { d: 29, sub: '廿五', type: 'normal' },
+          { d: 30, sub: '廿六', type: 'normal' }
+        ]
+      },
+      {
+        month: 7,
+        label: '7月',
+        days: [
+          { d: 1, sub: '廿七', type: 'normal' },
+          { d: 2, sub: '廿八', type: 'normal' },
+          { d: 3, sub: '廿九', type: 'normal' },
+          { d: 4, sub: '六月', type: 'normal', solar: true },
+          { d: 5, sub: '初二', type: 'normal' },
+          { d: 6, sub: '初三', type: 'normal' },
+          { d: 7, sub: '小暑', type: 'normal', solar: true },
+          { d: 8, sub: '初五', type: 'normal' },
+          { d: 9, sub: '初六', type: 'normal' },
+          { d: 10, sub: '初七', type: 'normal' },
+          { d: 11, sub: '初八', type: 'normal' },
+          { d: 12, sub: '初九', type: 'normal' },
+          { d: 13, sub: '初十', type: 'normal' },
+          { d: 14, sub: '十一', type: 'normal' },
+          { d: 15, sub: '十二', type: 'normal' },
+          { d: 16, sub: '十三', type: 'normal' },
+          { d: 17, sub: '十四', type: 'normal' },
+          { d: 18, sub: '十五', type: 'normal' },
+          { d: 19, sub: '十六', type: 'normal' },
+          { d: 20, sub: '初伏', type: 'normal', solar: true },
+          { d: 21, sub: '十八', type: 'normal' },
+          { d: 22, sub: '十九', type: 'normal' },
+          { d: 23, sub: '大暑', type: 'normal', solar: true },
+          { d: 24, sub: '廿一', type: 'normal' },
+          { d: 25, sub: '廿二', type: 'normal' },
+          { d: 26, sub: '廿三', type: 'normal' },
+          { d: 27, sub: '廿四', type: 'normal' },
+          { d: 28, sub: '廿五', type: 'normal' },
+          { d: 29, sub: '廿六', type: 'normal' },
+          { d: 30, sub: '中伏', type: 'normal', solar: true },
+          { d: 31, sub: '廿八', type: 'normal' }
+        ]
+      },
+      {
+        month: 8,
+        label: '8月',
+        days: [
+          { d: 1, sub: '廿九', type: 'normal' },
+          { d: 2, sub: '七月', type: 'normal', solar: true },
+          { d: 3, sub: '初二', type: 'normal' },
+          { d: 4, sub: '初三', type: 'normal' },
+          { d: 5, sub: '初四', type: 'normal' },
+          { d: 6, sub: '初五', type: 'normal' },
+          { d: 7, sub: '初六', type: 'normal' },
+          { d: 8, sub: '七夕', type: 'normal', solar: true },
+          { d: 9, sub: '末伏', type: 'normal', solar: true },
+          { d: 10, sub: '初九', type: 'normal' },
+          { d: 11, sub: '初十', type: 'normal' },
+          { d: 12, sub: '十一', type: 'normal' },
+          { d: 13, sub: '十二', type: 'normal' },
+          { d: 14, sub: '十三', type: 'normal' },
+          { d: 15, sub: '十四', type: 'normal' },
+          { d: 16, sub: '中元', type: 'normal', solar: true },
+          { d: 17, sub: '十六', type: 'normal' },
+          { d: 18, sub: '十七', type: 'normal' },
+          { d: 19, sub: '出伏', type: 'normal', solar: true },
+          { d: 20, sub: '十九', type: 'normal' },
+          { d: 21, sub: '二十', type: 'normal' },
+          { d: 22, sub: '廿一', type: 'normal' },
+          { d: 23, sub: '處暑', type: 'normal', solar: true },
+          { d: 24, sub: '廿三', type: 'normal' },
+          { d: 25, sub: '廿四', type: 'normal' },
+          { d: 26, sub: '廿五', type: 'normal' },
+          { d: 27, sub: '廿六', type: 'normal' },
+          { d: 28, sub: '廿七', type: 'normal' },
+          { d: 29, sub: '廿八', type: 'normal' },
+          { d: 30, sub: '廿九', type: 'normal' },
+          { d: 31, sub: '三十', type: 'normal' }
+        ]
+      },
+      {
+        month: 9,
+        label: '9月',
+        days: [
+          { d: 1, sub: '八月', type: 'normal', solar: true },
+          { d: 2, sub: '初二', type: 'normal' },
+          { d: 3, sub: '初三', type: 'normal' },
+          { d: 4, sub: '初四', type: 'normal' },
+          { d: 5, sub: '初五', type: 'normal' },
+          { d: 6, sub: '初六', type: 'normal' },
+          { d: 7, sub: '初七', type: 'normal' },
+          { d: 8, sub: '白露', type: 'normal', solar: true },
+          { d: 9, sub: '初九', type: 'normal' },
+          { d: 10, sub: '教師節', type: 'normal', solar: true },
+          { d: 11, sub: '十一', type: 'normal' },
+          { d: 12, sub: '十二', type: 'normal' },
+          { d: 13, sub: '十三', type: 'normal' },
+          { d: 14, sub: '十四', type: 'normal' },
+          { d: 15, sub: '中秋節', type: 'normal', solar: true, note: '農曆八月十五中秋節（澳門法定假日為中秋翌日）' },
+          { d: 16, sub: '中秋翌日', type: 'holiday', note: '中秋節翌日（法定公眾假期）' },
+          { d: 17, sub: '十七', type: 'leave', note: '建議請假日（請1放4連休）' },
+          { d: 18, sub: '十八', type: 'weekend', note: '中秋連假週末' },
+          { d: 19, sub: '十九', type: 'weekend', note: '中秋連假週末' },
+          { d: 20, sub: '二十', type: 'normal' },
+          { d: 21, sub: '廿一', type: 'normal' },
+          { d: 22, sub: '廿二', type: 'normal' },
+          { d: 23, sub: '廿三', type: 'normal' },
+          { d: 24, sub: '廿四', type: 'normal' },
+          { d: 25, sub: '廿五', type: 'normal' },
+          { d: 26, sub: '廿六', type: 'normal' },
+          { d: 27, sub: '廿七', type: 'normal' },
+          { d: 28, sub: '廿八', type: 'normal' },
+          { d: 29, sub: '廿九', type: 'normal' },
+          { d: 30, sub: '九月', type: 'normal', solar: true }
+        ]
+      },
+      {
+        month: 10,
+        label: '10月',
+        days: [
+          { d: 1, sub: '國慶日', type: 'holiday', note: '中華人民共和國國慶日（法定公眾假期）' },
+          { d: 2, sub: '國慶翌日', type: 'holiday', note: '國慶節翌日（法定公眾假期）' },
+          { d: 3, sub: '初四', type: 'weekend', note: '國慶連假週末' },
+          { d: 4, sub: '初五', type: 'comp', note: '國慶翌日補假（因10/2適逢週六）' },
+          { d: 5, sub: '初六', type: 'leave', note: '建議請假日（請3放10國慶＋重陽長假）' },
+          { d: 6, sub: '初七', type: 'leave', note: '建議請假日（請3放10國慶＋重陽長假）' },
+          { d: 7, sub: '初八', type: 'leave', note: '建議請假日（請3放10國慶＋重陽長假）' },
+          { d: 8, sub: '重陽節', type: 'holiday', note: '重陽節（法定公眾假期）' },
+          { d: 9, sub: '初十', type: 'weekend', note: '重陽連假週末' },
+          { d: 10, sub: '十一', type: 'weekend', note: '重陽連假週末' },
+          { d: 11, sub: '十二', type: 'normal' },
+          { d: 12, sub: '十三', type: 'normal' },
+          { d: 13, sub: '十四', type: 'normal' },
+          { d: 14, sub: '十五', type: 'normal' },
+          { d: 15, sub: '十六', type: 'normal' },
+          { d: 16, sub: '十七', type: 'normal' },
+          { d: 17, sub: '十八', type: 'normal' },
+          { d: 18, sub: '十九', type: 'normal' },
+          { d: 19, sub: '二十', type: 'normal' },
+          { d: 20, sub: '廿一', type: 'normal' },
+          { d: 21, sub: '廿二', type: 'normal' },
+          { d: 22, sub: '廿三', type: 'normal' },
+          { d: 23, sub: '霜降', type: 'normal', solar: true },
+          { d: 24, sub: '廿五', type: 'normal' },
+          { d: 25, sub: '廿六', type: 'normal' },
+          { d: 26, sub: '廿七', type: 'normal' },
+          { d: 27, sub: '廿八', type: 'normal' },
+          { d: 28, sub: '廿九', type: 'normal' },
+          { d: 29, sub: '寒衣', type: 'normal', solar: true },
+          { d: 30, sub: '初二', type: 'weekend', note: '追思節連假週末' },
+          { d: 31, sub: '初三', type: 'weekend', note: '追思節連假週末' }
+        ]
+      },
+      {
+        month: 11,
+        label: '11月',
+        days: [
+          { d: 1, sub: '萬聖節', type: 'leave', note: '建議請假日（請1放4連休）' },
+          { d: 2, sub: '追思節', type: 'holiday', note: '追思節（法定公眾假期）' },
+          { d: 3, sub: '初六', type: 'normal' },
+          { d: 4, sub: '初七', type: 'normal' },
+          { d: 5, sub: '初八', type: 'normal' },
+          { d: 6, sub: '初九', type: 'normal' },
+          { d: 7, sub: '立冬', type: 'normal', solar: true },
+          { d: 8, sub: '十一', type: 'normal' },
+          { d: 9, sub: '十二', type: 'normal' },
+          { d: 10, sub: '十三', type: 'normal' },
+          { d: 11, sub: '十四', type: 'normal' },
+          { d: 12, sub: '下元節', type: 'normal', solar: true },
+          { d: 13, sub: '十六', type: 'normal' },
+          { d: 14, sub: '十七', type: 'normal' },
+          { d: 15, sub: '十八', type: 'normal' },
+          { d: 16, sub: '十九', type: 'normal' },
+          { d: 17, sub: '二十', type: 'normal' },
+          { d: 18, sub: '廿一', type: 'normal' },
+          { d: 19, sub: '廿二', type: 'normal' },
+          { d: 20, sub: '廿三', type: 'normal' },
+          { d: 21, sub: '廿四', type: 'normal' },
+          { d: 22, sub: '小雪', type: 'normal', solar: true },
+          { d: 23, sub: '廿六', type: 'normal' },
+          { d: 24, sub: '廿七', type: 'normal' },
+          { d: 25, sub: '感恩節', type: 'normal', solar: true },
+          { d: 26, sub: '廿九', type: 'normal' },
+          { d: 27, sub: '三十', type: 'normal' },
+          { d: 28, sub: '冬月', type: 'normal', solar: true },
+          { d: 29, sub: '初二', type: 'normal' },
+          { d: 30, sub: '初三', type: 'normal' }
+        ]
+      },
+      {
+        month: 12,
+        label: '12月',
+        days: [
+          { d: 1, sub: '初四', type: 'normal' },
+          { d: 2, sub: '初五', type: 'normal' },
+          { d: 3, sub: '初六', type: 'normal' },
+          { d: 4, sub: '初七', type: 'normal' },
+          { d: 5, sub: '初八', type: 'normal' },
+          { d: 6, sub: '初九', type: 'normal' },
+          { d: 7, sub: '大雪', type: 'normal', solar: true },
+          { d: 8, sub: '瞻禮', type: 'holiday', note: '聖母無原罪瞻禮（法定公眾假期）' },
+          { d: 9, sub: '十二', type: 'normal' },
+          { d: 10, sub: '十三', type: 'normal' },
+          { d: 11, sub: '十四', type: 'normal' },
+          { d: 12, sub: '十五', type: 'normal' },
+          { d: 13, sub: '十六', type: 'normal' },
+          { d: 14, sub: '十七', type: 'normal' },
+          { d: 15, sub: '十八', type: 'normal' },
+          { d: 16, sub: '十九', type: 'normal' },
+          { d: 17, sub: '二十', type: 'normal' },
+          { d: 18, sub: '廿一', type: 'weekend', note: '回歸聖誕連假週末' },
+          { d: 19, sub: '廿二', type: 'weekend', note: '回歸聖誕連假週末' },
+          { d: 20, sub: '回歸日', type: 'holiday', note: '澳門特別行政區成立紀念日（法定公眾假期）' },
+          { d: 21, sub: '廿四', type: 'leave', note: '建議請假日（請2放10年底超長假）' },
+          { d: 22, sub: '冬至', type: 'holiday', note: '冬至（法定公眾假期）' },
+          { d: 23, sub: '廿六', type: 'leave', note: '建議請假日（請2放10年底超長假）' },
+          { d: 24, sub: '平安夜', type: 'holiday', note: '聖誕節前日（法定公眾假期）' },
+          { d: 25, sub: '聖誕節', type: 'holiday', note: '聖誕節（法定公眾假期）' },
+          { d: 26, sub: '廿九', type: 'weekend', note: '聖誕連假週末' },
+          { d: 27, sub: '三十', type: 'comp', note: '聖誕節補假（因12/25適逢週六）' },
+          { d: 28, sub: '臘月', type: 'normal', solar: true },
+          { d: 29, sub: '初二', type: 'normal' },
+          { d: 30, sub: '初三', type: 'normal' },
+          { d: 31, sub: '初四', type: 'normal' }
+        ]
+      }
+    ];
+
+    /**
+     * Key 2027 Macau Long-Weekend & Annual Leave Combos
+     */
+    const LEAVE_STRATEGIES = [
+      {
+        id: 'cny',
+        title: '農曆新年・請2放9',
+        summary: '2月6日(六)至2月14日(日)｜請 2/11、2/12（共2日），連休 9 天！',
+        dates: ['2-6','2-7','2-8','2-9','2-10','2-11','2-12','2-13','2-14']
+      },
+      {
+        id: 'easter-qingming',
+        title: '復活+清明・請4放11',
+        summary: '3月26日(五)至4月5日(一)｜請 3/30、3/31、4/1、4/2（共4日），連休 11 天！',
+        dates: ['3-26','3-27','3-28','3-29','3-30','3-31','4-1','4-2','4-3','4-4','4-5']
+      },
+      {
+        id: 'labor',
+        title: '勞動節・連放3天',
+        summary: '5月1日(六)至5月3日(一)｜無需請假，5月3日補假自動連休 3 天！',
+        dates: ['5-1','5-2','5-3']
+      },
+      {
+        id: 'buddha',
+        title: '佛誕節・請1放4',
+        summary: '5月13日(四)至5月16日(日)｜請 5/14（共1日），連休 4 天！',
+        dates: ['5-13','5-14','5-15','5-16']
+      },
+      {
+        id: 'midautumn',
+        title: '中秋節・請1放4',
+        summary: '9月16日(四)至9月19日(日)｜請 9/17（共1日），連休 4 天！',
+        dates: ['9-16','9-17','9-18','9-19']
+      },
+      {
+        id: 'national-chongyang',
+        title: '國慶+重陽・請3放10',
+        summary: '10月1日(五)至10月10日(日)｜請 10/5、10/6、10/7（共3日），連休 10 天！',
+        dates: ['10-1','10-2','10-3','10-4','10-5','10-6','10-7','10-8','10-9','10-10']
+      },
+      {
+        id: 'allsouls',
+        title: '追思節・請1放4',
+        summary: '10月30日(六)至11月2日(二)｜請 11/1（共1日），連休 4 天！',
+        dates: ['10-30','10-31','11-1','11-2']
+      },
+      {
+        id: 'december-mega',
+        title: '回歸+冬至+聖誕・請2放10',
+        summary: '12月18日(六)至12月27日(一)｜請 12/21、12/23（共2日），狂休 10 天！',
+        dates: ['12-18','12-19','12-20','12-21','12-22','12-23','12-24','12-25','12-26','12-27']
+      }
+    ];
+
+    // Application State
+    let activeFilterType = null;      // 'holiday' | 'comp' | 'weekend' | 'leave' | null
+    let activeStrategyId = null;      // Strategy ID string or null
+    const defaultLeaveKeys = new Set();
+    const currentLeaveKeys = new Set();
+    let snackbarTimer = null;
+
+    // Populate default recommended leave days from dataset
+    MONTHS_DATA_2027.forEach(m => {
+      m.days.forEach(day => {
+        if (day.type === 'leave') {
+          const key = `${m.month}-${day.d}`;
+          defaultLeaveKeys.add(key);
+          currentLeaveKeys.add(key);
+        }
+      });
+    });
+
+    /**
+     * Show Material Design 3 Snackbar Toast
+     */
+    function showSnackbar(message) {
+      const snackbar = document.getElementById('m3Snackbar');
+      const msgEl = document.getElementById('snackbarMsg');
+      msgEl.textContent = message;
+      snackbar.classList.add('show');
+      if (snackbarTimer) clearTimeout(snackbarTimer);
+      snackbarTimer = setTimeout(() => {
+        snackbar.classList.remove('show');
+      }, 3000);
+    }
+
+    /**
+     * Update top & bottom statistics counters
+     */
+    function updateStats() {
+      const leaveCount = currentLeaveKeys.size;
+      document.getElementById('statLeave').textContent = leaveCount;
+      document.getElementById('footerLeaveCount').textContent = leaveCount;
+    }
+
+    /**
+     * Render Strategy Spotlight Chips in Top Bar
+     */
+    function renderStrategyChips() {
+      const container = document.getElementById('strategyChipsContainer');
+      container.innerHTML = '';
+
+      LEAVE_STRATEGIES.forEach(strat => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `m3-chip ${activeStrategyId === strat.id ? 'active' : ''}`;
+        btn.textContent = strat.title;
+        btn.addEventListener('click', () => {
+          activeFilterType = null;
+          updateLegendButtonsUI();
+
+          if (activeStrategyId === strat.id) {
+            activeStrategyId = null;
+          } else {
+            activeStrategyId = strat.id;
+          }
+          renderStrategyChips();
+          updateStrategyBanner();
+          applyHighlights();
+        });
+        container.appendChild(btn);
+      });
+    }
+
+    /**
+     * Show/hide active strategy detail banner
+     */
+    function updateStrategyBanner() {
+      const banner = document.getElementById('strategyBanner');
+      const bannerBadge = document.getElementById('bannerBadge');
+      const bannerText = document.getElementById('bannerText');
+
+      if (!activeStrategyId) {
+        banner.classList.add('hidden');
+        return;
+      }
+
+      const strat = LEAVE_STRATEGIES.find(s => s.id === activeStrategyId);
+      if (strat) {
+        bannerBadge.textContent = strat.title;
+        bannerText.textContent = strat.summary;
+        banner.classList.remove('hidden');
+      }
+    }
+
+    /**
+     * Sync Legend Filter Buttons active state
+     */
+    function updateLegendButtonsUI() {
+      document.querySelectorAll('.legend-item-btn').forEach(btn => {
+        const type = btn.getAttribute('data-filter-type');
+        btn.classList.toggle('active', activeFilterType === type);
+      });
+    }
+
+    /**
+     * Apply spotlight or category filtering across all 365 day cells
+     */
+    function applyHighlights() {
+      const activeStrat = activeStrategyId
+        ? LEAVE_STRATEGIES.find(s => s.id === activeStrategyId)
+        : null;
+      const stratDateSet = activeStrat ? new Set(activeStrat.dates) : null;
+
+      document.querySelectorAll('.m3-day-cell[data-key]').forEach(cell => {
+        const key = cell.getAttribute('data-key');
+        const effectiveType = cell.getAttribute('data-effective-type');
+
+        cell.classList.remove('dimmed', 'spotlight');
+
+        if (stratDateSet) {
+          if (stratDateSet.has(key)) {
+            cell.classList.add('spotlight');
+          } else {
+            cell.classList.add('dimmed');
+          }
+        } else if (activeFilterType) {
+          if (effectiveType === activeFilterType) {
+            cell.classList.add('spotlight');
+          } else {
+            cell.classList.add('dimmed');
+          }
+        }
+      });
+    }
+
+    /**
+     * Render all 12 Month Cards in a 3×4 Responsive Grid
+     */
+    function renderCalendarGrid() {
+      const grid = document.getElementById('calendarGrid');
+      grid.innerHTML = '';
+
+      const weekdays = ['日', '一', '二', '三', '四', '五', '六'];
+
+      MONTHS_DATA_2027.forEach(monthObj => {
+        const card = document.createElement('article');
+        card.className = 'm3-month-card';
+        card.setAttribute('aria-label', `2027年${monthObj.label}`);
+
+        // Count holidays & leaves in this month for subtle header pill
+        const holidayCount = monthObj.days.filter(d => d.type === 'holiday' || d.type === 'comp').length;
+        const headerBadge = holidayCount > 0 ? `假期/補假 ${holidayCount}日` : '2027';
+
+        // Month Header
+        const header = document.createElement('div');
+        header.className = 'm3-month-header';
+        header.innerHTML = `
+          <span class="text-base sm:text-lg font-bold tracking-wide">${monthObj.label}</span>
+          <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full opacity-90"
+                style="background-color: var(--md-sys-color-surface); color: var(--md-sys-color-primary);">
+            ${headerBadge}
+          </span>
+        `;
+        card.appendChild(header);
+
+        // Weekday Header Row
+        const weekRow = document.createElement('div');
+        weekRow.className = 'm3-weekday-row';
+        weekdays.forEach(w => {
+          const span = document.createElement('span');
+          span.textContent = w;
+          weekRow.appendChild(span);
+        });
+        card.appendChild(weekRow);
+
+        // Days Grid (42 slots = 6 rows x 7 cols)
+        const daysGrid = document.createElement('div');
+        daysGrid.className = 'm3-days-grid';
+
+        // First day of the month weekday (0 = Sunday, 6 = Saturday)
+        const firstWeekday = new Date(2027, monthObj.month - 1, 1).getDay();
+
+        // Leading empty cells
+        for (let i = 0; i < firstWeekday; i++) {
+          const emptyCell = document.createElement('div');
+          emptyCell.className = 'm3-day-cell empty';
+          daysGrid.appendChild(emptyCell);
+        }
+
+        // Month day cells
+        monthObj.days.forEach(dayObj => {
+          const key = `${monthObj.month}-${dayObj.d}`;
+          const dateObj = new Date(2027, monthObj.month - 1, dayObj.d);
+          const weekdayIndex = dateObj.getDay();
+          const weekdayLabel = weekdays[weekdayIndex];
+
+          // Determine effective state (user may toggle leave days)
+          let effectiveType = dayObj.type;
+          const isInLeaveSet = currentLeaveKeys.has(key);
+
+          if (dayObj.type === 'leave' && !isInLeaveSet) {
+            effectiveType = 'normal';
+          } else if (dayObj.type === 'normal' && isInLeaveSet) {
+            effectiveType = 'leave';
+          }
+
+          const isCustomUserLeave = (dayObj.type === 'normal' && isInLeaveSet);
+
+          const cell = document.createElement('div');
+          cell.className = `m3-day-cell type-${effectiveType}`
+            + (weekdayIndex === 0 ? ' is-sunday' : '')
+            + (dayObj.solar ? ' is-solar' : '')
+            + (isCustomUserLeave ? ' custom-leave' : '');
+
+          cell.setAttribute('data-key', key);
+          cell.setAttribute('data-effective-type', effectiveType);
+          cell.setAttribute('role', 'button');
+          cell.setAttribute('tabindex', '0');
+
+          const tooltipText = dayObj.note
+            ? `${monthObj.month}月${dayObj.d}日 (週${weekdayLabel})｜${dayObj.note}`
+            : `${monthObj.month}月${dayObj.d}日 (週${weekdayLabel})｜農曆${dayObj.sub}`;
+          cell.title = tooltipText;
+
+          cell.innerHTML = `
+            <span class="day-num">${dayObj.d}</span>
+            <span class="day-sub">${dayObj.sub}</span>
+          `;
+
+          // Click & Keyboard interaction
+          const handleDayActivate = () => {
+            if (effectiveType === 'holiday' || effectiveType === 'comp' || effectiveType === 'weekend') {
+              showSnackbar(tooltipText);
+              return;
+            }
+
+            // Toggle custom/recommended leave day
+            if (currentLeaveKeys.has(key)) {
+              currentLeaveKeys.delete(key);
+              showSnackbar(`已取消 ${monthObj.month}月${dayObj.d}日（週${weekdayLabel}）請假標記`);
+            } else {
+              currentLeaveKeys.add(key);
+              showSnackbar(`已將 ${monthObj.month}月${dayObj.d}日（週${weekdayLabel}）設為「請假」`);
+            }
+
+            updateStats();
+            renderCalendarGrid();
+            applyHighlights();
+          };
+
+          cell.addEventListener('click', handleDayActivate);
+          cell.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              handleDayActivate();
+            }
+          });
+
+          daysGrid.appendChild(cell);
+        });
+
+        // Trailing empty cells to complete 42 slots for uniform 6-row grid alignment
+        const totalUsed = firstWeekday + monthObj.days.length;
+        const trailingCount = 42 - totalUsed;
+        for (let i = 0; i < trailingCount; i++) {
+          const emptyCell = document.createElement('div');
+          emptyCell.className = 'm3-day-cell empty';
+          daysGrid.appendChild(emptyCell);
+        }
+
+        card.appendChild(daysGrid);
+        grid.appendChild(card);
+      });
+    }
+
+    /**
+     * Initialize Event Listeners & Theme State
+     */
+    function initApp() {
+      // Theme Toggle
+      const btnTheme = document.getElementById('btnTheme');
+      const iconMoon = document.getElementById('iconMoon');
+      const iconSun = document.getElementById('iconSun');
+
+      // Respect system preference initially
+      if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        iconMoon.classList.add('hidden');
+        iconSun.classList.remove('hidden');
+      }
+
+      btnTheme.addEventListener('click', () => {
+        const current = document.documentElement.getAttribute('data-theme');
+        const next = current === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        iconMoon.classList.toggle('hidden', next === 'dark');
+        iconSun.classList.toggle('hidden', next === 'light');
+        showSnackbar(next === 'dark' ? '已切換至 Material Design 3 深色模式' : '已切換至 Material Design 3 淺色模式');
+      });
+
+      // Reset Leave Selections
+      document.getElementById('btnReset').addEventListener('click', () => {
+        currentLeaveKeys.clear();
+        defaultLeaveKeys.forEach(k => currentLeaveKeys.add(k));
+        activeFilterType = null;
+        activeStrategyId = null;
+
+        updateStats();
+        updateLegendButtonsUI();
+        renderStrategyChips();
+        updateStrategyBanner();
+        renderCalendarGrid();
+        showSnackbar('已恢復 2027 澳門預設請假攻略（共 14 日請假）');
+      });
+
+      // Print Button
+      document.getElementById('btnPrint').addEventListener('click', () => {
+        window.print();
+      });
+
+      // Clear Strategy Banner Button
+      document.getElementById('btnClearStrategy').addEventListener('click', () => {
+        activeStrategyId = null;
+        renderStrategyChips();
+        updateStrategyBanner();
+        applyHighlights();
+      });
+
+      // Legend Category Filter Buttons
+      document.querySelectorAll('.legend-item-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const type = btn.getAttribute('data-filter-type');
+          activeStrategyId = null;
+          renderStrategyChips();
+          updateStrategyBanner();
+
+          if (activeFilterType === type) {
+            activeFilterType = null;
+            showSnackbar('已顯示全年所有日期');
+          } else {
+            activeFilterType = type;
+            const labels = {
+              holiday: '公眾假期',
+              comp: '補假',
+              weekend: '假期前後的星期六日',
+              leave: '請假建議日'
+            };
+            showSnackbar(`正在聚焦篩選：「${labels[type]}」`);
+          }
+
+          updateLegendButtonsUI();
+          applyHighlights();
+        });
+      });
+
+      // Initial Render
+      updateStats();
+      renderStrategyChips();
+      renderCalendarGrid();
+    }
+
+    window.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
